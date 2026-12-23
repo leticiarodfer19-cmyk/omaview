@@ -484,7 +484,7 @@ private slots:
         QVERIFY(QTest::qWaitForWindowActive(w->window));
         w->backend->open({m_clip});
         QTRY_VERIFY_WITH_TIMEOUT(w->backend->playing(), 10000);
-        QCOMPARE(w->window->color(), QColor("black"));
+        QCOMPARE(w->window->color(), QColor("#eff1f5"));
         QTest::keyClick(w->window, Qt::Key_Up);
         auto *levelValue = find<QQuickItem>(w.get(), "levelValue");
         QCOMPARE(levelValue->property("color").value<QColor>(), QColor("#1e66f5"));

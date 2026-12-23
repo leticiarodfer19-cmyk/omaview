@@ -23,7 +23,8 @@ Item {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: timeline.expanded ? 10 : 0
         height: timeline.expanded ? 5 : 3
-        color: Qt.rgba(1, 1, 1, timeline.expanded ? 0.22 : 0.14)
+        color: theme.light ? Qt.rgba(0, 0, 0, timeline.expanded ? 0.18 : 0.12)
+                           : Qt.rgba(1, 1, 1, timeline.expanded ? 0.22 : 0.14)
         visible: timeline.usable
 
         Rectangle {
@@ -39,7 +40,7 @@ Item {
                 x: backend.duration > 0 ? track.width * modelData.start / backend.duration - 1 : 0
                 width: 2
                 height: track.height
-                color: Qt.rgba(0, 0, 0, 0.7)
+                color: Qt.rgba(theme.background.r, theme.background.g, theme.background.b, 0.7)
             }
         }
         Rectangle {
@@ -95,14 +96,14 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             width: label.implicitWidth + 16
             height: label.implicitHeight + 6
-            color: Qt.rgba(0, 0, 0, 0.8)
+            color: Qt.rgba(theme.background.r, theme.background.g, theme.background.b, 0.85)
             radius: Math.min(4, theme.radius)
             Text {
                 id: label
                 anchors.centerIn: parent
                 readonly property string chapter: backend.chapterAt(preview.at * backend.duration)
                 text: Format.clock(preview.at * backend.duration) + (chapter !== "" ? "  ·  " + chapter : "")
-                color: "white"
+                color: theme.foreground
                 font.family: "monospace"
                 font.pixelSize: 13
             }

@@ -21,7 +21,7 @@ FocusScope {
 
     Rectangle {
         anchors.fill: parent
-        color: "black"
+        color: theme.background
     }
     // Clicks between the tiles stop here, rather than playing the file behind.
     MouseArea {
@@ -113,7 +113,7 @@ FocusScope {
                 height: view.tileHeight
                 // Shows at once, before its picture, so the grid is there
                 // from the first frame and fills in as the tiles decode.
-                color: Qt.rgba(1, 1, 1, 0.08)
+                color: theme.light ? Qt.rgba(0, 0, 0, 0.08) : Qt.rgba(1, 1, 1, 0.08)
                 radius: Math.min(4, theme.radius)
                 clip: true
 
@@ -135,12 +135,12 @@ FocusScope {
                         anchors.horizontalCenter: parent.horizontalCenter
                         name: "music"
                         size: Math.min(48, frame.height / 3)
-                        color: "#6a6a70"
+                        color: theme.colors.muted
                     }
                     Text {
                         width: parent.width
                         text: tile.modelData.split("/").pop()
-                        color: "#c8c8cc"
+                        color: theme.foreground
                         font.pixelSize: 13
                         elide: Text.ElideMiddle
                         horizontalAlignment: Text.AlignHCenter

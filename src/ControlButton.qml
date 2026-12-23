@@ -21,7 +21,7 @@ Rectangle {
     implicitHeight: primary ? 46 : (labelled ? 30 : 36)
     implicitWidth: labelled ? row.implicitWidth + 20 : implicitHeight
     radius: Math.min(4, theme.radius)
-    color: primary ? theme.accent : mouse.containsMouse ? Qt.rgba(1, 1, 1, 0.12) : "transparent"
+    color: primary ? theme.accent : mouse.containsMouse ? (theme.light ? Qt.rgba(0, 0, 0, 0.1) : Qt.rgba(1, 1, 1, 0.12)) : "transparent"
     Accessible.role: Accessible.Button
     Accessible.name: label !== "" ? label : text
     ToolTip.visible: label !== "" && mouse.containsMouse
@@ -37,13 +37,13 @@ Rectangle {
             name: control.icon
             size: control.primary ? 20 : (control.labelled ? 14 : 18)
             color: control.primary ? theme.accentForeground : control.checked ? theme.accent
-                   : control.subtle && !mouse.containsMouse ? "#9a9aa0" : "#e6e6ea"
+                   : control.subtle && !mouse.containsMouse ? theme.colors.muted : theme.foreground
             anchors.verticalCenter: parent.verticalCenter
         }
         Text {
             visible: control.text !== ""
             text: control.text
-            color: "#e6e6ea"
+            color: theme.foreground
             font.pixelSize: 13
             width: Math.min(implicitWidth, 160)
             elide: Text.ElideRight

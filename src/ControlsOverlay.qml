@@ -24,7 +24,7 @@ Item {
         anchors.top: parent.top
         height: 120
         gradient: Gradient {
-            GradientStop { position: 0; color: Qt.rgba(0, 0, 0, 0.75) }
+            GradientStop { position: 0; color: Qt.rgba(theme.background.r, theme.background.g, theme.background.b, 0.78) }
             GradientStop { position: 1; color: "transparent" }
         }
     }
@@ -35,7 +35,7 @@ Item {
         height: 200
         gradient: Gradient {
             GradientStop { position: 0; color: "transparent" }
-            GradientStop { position: 1; color: Qt.rgba(0, 0, 0, 0.85) }
+            GradientStop { position: 1; color: Qt.rgba(theme.background.r, theme.background.g, theme.background.b, 0.88) }
         }
     }
 
@@ -47,7 +47,7 @@ Item {
         spacing: 12
         Text {
             text: backend.title
-            color: "white"
+            color: theme.foreground
             font.pixelSize: 17
             font.weight: Font.Medium
             elide: Text.ElideRight
@@ -108,7 +108,7 @@ Item {
                 Layout.rightMargin: 4
                 text: qsTr("%1 of %2").arg((backend.playlistIndex + 1).toLocaleString(Qt.locale(), 'f', 0))
                                       .arg(backend.playlistCount.toLocaleString(Qt.locale(), 'f', 0))
-                color: "white"
+                color: theme.foreground
                 font.pixelSize: 13
             }
             ControlButton {
@@ -197,11 +197,11 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width
                     height: 4
-                    color: Qt.rgba(1, 1, 1, 0.2)
+                    color: theme.light ? Qt.rgba(0, 0, 0, 0.16) : Qt.rgba(1, 1, 1, 0.2)
                     Rectangle {
                         height: parent.height
                         width: parent.width * (backend.muted ? 0 : backend.volume / backend.maxVolume)
-                        color: "white"
+                        color: theme.foreground
                     }
                     // The file's own level; past it is a boost.
                     Rectangle {
@@ -210,7 +210,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         width: 2
                         height: 10
-                        color: Qt.rgba(1, 1, 1, 0.6)
+                        color: theme.light ? Qt.rgba(0, 0, 0, 0.45) : Qt.rgba(1, 1, 1, 0.6)
                     }
                 }
                 MouseArea {
@@ -225,7 +225,7 @@ Item {
                 Layout.leftMargin: 10
                 text: backend.duration > 0 ? Format.clock(backend.position) + "  /  " + Format.clock(backend.duration)
                                            : Format.clock(backend.position)
-                color: "white"
+                color: theme.foreground
                 font.family: "monospace"
                 font.pixelSize: 13
             }

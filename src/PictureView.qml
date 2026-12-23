@@ -88,12 +88,12 @@ Item {
         y: (view.height - height) / 2 + view.panY
         rotation: view.turn
 
-        // What's see-through shows as a dark checkerboard, so a black logo
-        // on a transparent background doesn't vanish into the letterbox.
+        // What's see-through shows as a checkerboard matching the theme, so a
+        // logo on a transparent background doesn't vanish into the surround.
         Image {
             anchors.fill: parent
             visible: view.transparent && view.ready
-            source: "qrc:/checker.svg"
+            source: theme.light ? "qrc:/checker-light.svg" : "qrc:/checker.svg"
             fillMode: Image.Tile
             smooth: false
         }

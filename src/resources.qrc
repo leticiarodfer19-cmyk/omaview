@@ -7,6 +7,7 @@
         <file alias="PictureView.qml">PictureView.qml</file>
         <file alias="MediaGrid.qml">MediaGrid.qml</file>
         <file alias="checker.svg">checker.svg</file>
+        <file alias="checker-light.svg">checker-light.svg</file>
         <file alias="Icon.qml">Icon.qml</file>
         <file alias="Format.js">Format.js</file>
         <file alias="skill.md">skill.md</file>

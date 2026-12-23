@@ -23,10 +23,9 @@ ApplicationWindow {
     // A picture slow to decode doesn't keep the window away for long.
     Timer { running: win.holding; interval: 1500; onTriggered: win.holding = false }
     title: backend.hasMedia ? backend.title : qsTr("Media Viewer")
-    // The picture's surround is black whatever the theme, as every player's
-    // is; ApplicationWindow would otherwise paint Material's background.
-    color: "black"
-    background: Rectangle { color: "black" }
+    // Follow the active Omarchy theme background rather than Material's default.
+    color: theme.background
+    background: Rectangle { color: theme.background }
 
     Material.theme: theme.light ? Material.Light : Material.Dark
     Material.accent: theme.accent
@@ -544,12 +543,12 @@ ApplicationWindow {
                 visible: backend.coverArt === ""
                 name: "music"
                 size: 64
-                color: "#6a6a70"
+                color: theme.colors.muted
             }
             Text {
                 Layout.fillWidth: true
                 text: backend.title
-                color: "white"
+                color: theme.foreground
                 font.pixelSize: 20
                 font.weight: Font.Medium
                 horizontalAlignment: Text.AlignHCenter
@@ -559,7 +558,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 visible: backend.artist !== ""
                 text: backend.artist
-                color: "#9a9aa0"
+                color: theme.colors.muted
                 font.pixelSize: 15
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
@@ -612,7 +611,7 @@ ApplicationWindow {
             Text {
                 Layout.fillWidth: true
                 text: (backend.isPicture ? qsTr("Can't show %1") : qsTr("Can't play %1")).arg(backend.fileName)
-                color: "white"
+                color: theme.foreground
                 font.pixelSize: 17
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
@@ -621,7 +620,7 @@ ApplicationWindow {
                 objectName: "error"
                 Layout.fillWidth: true
                 text: backend.error
-                color: "#9a9aa0"
+                color: theme.colors.muted
                 font.pixelSize: 14
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
@@ -693,7 +692,7 @@ ApplicationWindow {
                 visible: bareTimeline.expanded
                 gradient: Gradient {
                     GradientStop { position: 0; color: "transparent" }
-                    GradientStop { position: 1; color: Qt.rgba(0, 0, 0, 0.6) }
+                    GradientStop { position: 1; color: Qt.rgba(theme.background.r, theme.background.g, theme.background.b, 0.72) }
                 }
             }
             Timeline {
